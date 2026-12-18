@@ -109,6 +109,7 @@ pub fn register(app: &mut Builder, playback: Playback) -> Result<Registered, Sta
         playback.settings.clone(),
     );
     video.source = playback.video_source;
+    video.gain = 1.0;
     sc_video::register(app, video);
     sc_waveform::register(app, playback.net.clone());
     sc_sound::register(
